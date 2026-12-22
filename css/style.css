@@ -10,6 +10,17 @@ body {
     padding: 0;
     margin: 0; }
 
+/* Where scripts run (index.html marks the page "js"), the logo is not shown until js/logo.js
+   has put its parts at their start, so it is never seen whole and then begun again. Should
+   the script not come, the logo shows after 3 seconds anyway. */
+.js .logo {
+  visibility: hidden;
+  animation: logo-shown-anyway 0s linear 3s forwards; }
+
+@keyframes logo-shown-anyway {
+  to {
+    visibility: visible; } }
+
 .wrapper {
   width: 100%;
   height: 100vh; }
@@ -18,13 +29,16 @@ body {
     align-items: center;
     justify-content: center;
     height: 80%; }
-    .wrapper .container .mobile_image {
-      max-width: 100%;
-      margin: 0 auto;
-      display: block;
-      pointer-events: none; }
-    .wrapper .container .image {
-      display: none;
+    /* The logo is drawn in the page (index.html) so that js/logo.js can move its parts. Its
+       box here is the box the small picture had, logo_sml.jpg, 289 by 253. The 4px under it
+       is the gap a picture in a line of text has under it, which the old pictures had.
+       Its parts start outside that box, so the box must not cut them off. */
+    .wrapper .container .logo {
+      flex: none;
+      width: 289px;
+      height: auto;
+      margin: 0 0 4px;
+      overflow: visible;
       pointer-events: none; }
   .wrapper footer {
     position: fixed;
@@ -49,11 +63,10 @@ body {
       color: #62A9EF; }
 
 @media (min-width: 750px) {
-  .wrapper .container .mobile_image {
-    display: none; }
-  .wrapper .container .image {
-    max-width: 750px;
-    margin: 0 auto;
-    display: block; }
+  /* From here the logo is the size it had in the large picture, logo_lge.jpg, 540 by 450.
+     That picture had more room round the logo, which the margins give back. */
+  .wrapper .container .logo {
+    width: 433.6px;
+    margin: 8.6px 65.1px 65.8px 41.3px; }
   .wrapper footer p, .wrapper footer a {
     font-size: 12px; } }
