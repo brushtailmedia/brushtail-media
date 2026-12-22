@@ -10,10 +10,10 @@ body {
     padding: 0;
     margin: 0; }
 
-/* Where scripts run (index.html marks the page "js"), the logo is not shown until js/logo.js
-   has put its parts at their start, so it is never seen whole and then begun again. Should
-   the script not come, the logo shows after 3 seconds anyway. */
-.js .logo {
+/* Where scripts run (index.html marks the page "js"), the logo and the contact form are not
+   shown until js/logo.js has put their parts at their start, so neither is seen whole and
+   then begun again. Should the script not come, both show after 3 seconds anyway. */
+.js .logo, .js .contact {
   visibility: hidden;
   animation: logo-shown-anyway 0s linear 3s forwards; }
 
@@ -21,33 +21,138 @@ body {
   to {
     visibility: visible; } }
 
+/* The page is at least the window's height and grows when the logo and form together are
+   taller than the window, so nothing is cut off at the top. The footer stands at the foot of
+   the page: at the window's foot while everything fits, and under the form when it does not.
+   (It was fixed to the window, which on a short screen laid its words over the form.) */
 .wrapper {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 100vh; }
+  min-height: 100vh; }
   .wrapper .container {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 80%; }
+    flex: none;
+    min-height: 80vh;
+    padding: 16px 0; }
+    /* The logo and the contact form are one arrangement. On a narrow screen the form stands
+       under the logo, 24px in from each side of the screen (as Dinawan's is on a phone), up
+       to 600px wide. */
+    .wrapper .container .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: calc(100% - 48px);
+      max-width: 600px; }
     /* The logo is drawn in the page (index.html) so that js/logo.js can move its parts. Its
        box here is the box the small picture had, logo_sml.jpg, 289 by 253. The 4px under it
        is the gap a picture in a line of text has under it, which the old pictures had.
        Its parts start outside that box, so the box must not cut them off. */
     .wrapper .container .logo {
+      position: relative;
+      z-index: 1;
       flex: none;
       width: 289px;
       height: auto;
       margin: 0 0 4px;
       overflow: visible;
       pointer-events: none; }
+    /* The contact form. Its lines, which are its outline and its fields' edges, are the lighter
+       dark of "MEDIA", #393536 (Charlie, 23 December 2026: "use the media lighter dark color
+       for the form rules"). Its labels and the words typed into it are the black of the
+       possum's tail tip, #231f20. Send is the logo's blue with the page's white for its word,
+       and goes to the tail's black under the pointer.
+       ITS MEASURES are those of the contact forms on two of Charlie's other sites, WAR and
+       Dinawan's Connection (his words, 23 December 2026: "take the sizing from war and
+       dhinawan website", "as well as line thickness"). From both: lines 1px, a field's corners
+       6px, 16px at a field's sides, a label 8px over its field, 20px between fields. From
+       Dinawan, which has an outline round its form as this one does: 24px inside the outline,
+       32px from 750 wide. From WAR, the later of the two: a field 52px tall, the message 168px
+       and not to be dragged larger, a label 13px in capitals, Send 28px under the message, at
+       the left, and the size of WAR's button (a 14.4px label, 45.8px tall, 20.1px at its
+       sides), changing colour over half a second. A field in use takes a 2px line, as WAR's
+       does, here in the logo's blue, and gives up a pixel of padding so nothing in it moves;
+       there is no ring. The fields' words are 16px, the size at which a phone does not zoom
+       in on a field when it is tapped. A field the browser fills in by itself keeps the white
+       ground and these words: the shadow laid inside it covers the browser's own tint.
+       Under the logo the form starts 24px below "MEDIA": 15px of that is the logo's own empty
+       foot and 4px the logo's margin, which leaves 5px here. */
+    .wrapper .container .contact {
+      box-sizing: border-box;
+      align-self: stretch;
+      margin: 5px 0 0;
+      padding: 24px;
+      border: 1px solid #393536;
+      color: #231f20; }
+      .wrapper .container .contact label {
+        display: block;
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.05em;
+        text-transform: uppercase; }
+      .wrapper .container .contact input, .wrapper .container .contact textarea {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        height: 52px;
+        margin: 0 0 20px;
+        padding: 0 16px;
+        border: 1px solid #393536;
+        border-radius: 6px;
+        outline: none;
+        background: #ffffff;
+        color: #231f20;
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-appearance: none;
+        appearance: none; }
+      .wrapper .container .contact textarea {
+        height: 168px;
+        padding: 14px 16px;
+        resize: none; }
+      .wrapper .container .contact input:focus, .wrapper .container .contact textarea:focus {
+        padding: 0 15px;
+        border: 2px solid #00adef; }
+      .wrapper .container .contact textarea:focus {
+        padding: 13px 15px; }
+      .wrapper .container .contact input:-webkit-autofill, .wrapper .container .contact textarea:-webkit-autofill {
+        -webkit-box-shadow: inset 0 0 0 1000px #ffffff;
+        box-shadow: inset 0 0 0 1000px #ffffff;
+        -webkit-text-fill-color: #231f20; }
+      .wrapper .container .contact button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 3.1806em;
+        margin: 8px 0 0;
+        padding: 0 1.3958em;
+        border: 0;
+        border-radius: 6px;
+        outline: none;
+        background: #00adef;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 14.4px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.5s; }
+      .wrapper .container .contact button:hover, .wrapper .container .contact button:focus-visible {
+        background: #231f20; }
   .wrapper footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    flex: none;
     height: 60px;
     width: 100%;
-    margin: 0 auto;
+    margin: auto auto 0;
     display: block; }
     .wrapper footer p, .wrapper footer a {
       text-align: center;
@@ -63,10 +168,43 @@ body {
       color: #62A9EF; }
 
 @media (min-width: 750px) {
-  /* From here the logo is the size it had in the large picture, logo_lge.jpg, 540 by 450.
-     That picture had more room round the logo, which the margins give back. */
+  /* From here the logo is the size it had in the large picture, logo_lge.jpg: 433.6px wide,
+     which is 0.27px to one of the drawing's own measures. It still stands over the form,
+     and the form has 32px inside its outline. */
   .wrapper .container .logo {
-    width: 433.6px;
-    margin: 8.6px 65.1px 65.8px 41.3px; }
+    width: 433.6px; }
+  .wrapper .container .contact {
+    padding: 32px; }
   .wrapper footer p, .wrapper footer a {
     font-size: 12px; } }
+
+@media (min-width: 900px) {
+  /* From here the logo and the form stand side by side, a half each: the logo on the left
+     and the form on the right (Charlie, 23 December 2026: "50/50 logo on left form on right
+     on larger screens"; he tried the other way round and came back: "logo left not right").
+     The two halves are equal whatever is in them, and together they are up to 1200px wide,
+     40px in from each side of the window (Dinawan's inset from this width). The form fills
+     its half, so it starts on the page's centre line and is 600px at its widest.
+     Across, the logo stands in the middle of its half by what is drawn, not by its box: the
+     drawing has 54px of the box empty on its left and 31.5px on its right, so the box is
+     moved 11.25px left (a margin of twice that, since the box is centred with its margin).
+     The logo then has the same room on both sides: 31px at 900 wide. Under 900 it would
+     have less, so there the logo stays over the form.
+     Down, the logo starts where the word "Name" starts (Charlie, 23 December 2026, on seeing
+     the logo centred beside the form: "looks a little strange"). The top of that word's
+     letters is 35px under the form's top line, and the drawing starts 30.1px down its box,
+     so the box starts 4.9px under the form's top. */
+  .wrapper .container .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    width: calc(100% - 80px);
+    max-width: 1200px; }
+  .wrapper .container .logo {
+    align-self: start;
+    margin: 4.9px 0 0 -22.5px; }
+  .wrapper .container .contact {
+    align-self: center;
+    justify-self: stretch;
+    margin: 0; } }
