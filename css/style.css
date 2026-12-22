@@ -239,21 +239,22 @@ body {
          248.8px wide in the bigger logo, which is 7.296 of the words' size there. On a
          phone the logo and the words are both two thirds of that, so the one figure makes
          the plane the possum's width at both sizes.
-         It is placed as the possum is, the other way up. The possum sits over the left end
-         of "BRUSH" and starts 4.9px outside it; the plane hangs under the right end of the
-         words and ends 4.9px outside it (0.144 of the words' size). Its nose is under the
-         foot of the letters by the gap the logo keeps between "TAIL" and "MEDIA": 7.9px
-         beside the bigger logo (0.231 of the words' size). The words' line reaches 0.309 of
-         their size under the foot of the letters, so the plane is drawn up into that. */
+         It stands in the middle under the words, its middle on theirs (Charlie, 23 December
+         2026: "center the plane on the x-axis in sent message"; before that it hung under
+         the right end of the words, as the possum sits over the left end of "BRUSH"). Its
+         nose is under the foot of the letters by the gap the logo keeps between "TAIL" and
+         "MEDIA": 7.9px beside the bigger logo (0.231 of the words' size). The words' line
+         reaches 0.309 of their size under the foot of the letters, so the plane is drawn up
+         into that. */
       .wrapper .container .contact .pair {
         display: flex;
         flex-direction: column;
-        align-items: flex-end; }
+        align-items: center; }
       .wrapper .container .contact .plane {
         flex: none;
         width: 7.296em;
         height: 4.899em;
-        margin: -0.078em -0.144em 0 0; }
+        margin: -0.078em 0 0; }
   .wrapper footer {
     flex: none;
     height: 60px;
@@ -323,7 +324,7 @@ body {
   /* The logo and the form are side by side here, and the halves are narrow. On one line the
      sent words would start about 54px from the "L" of "TAIL" at 900 wide. So they take two
      lines, "Your message" over "was sent.", at the same size: the words and the plane under
-     them are then 115px clear of the logo at 900 wide. From 1024 one line is 117px clear,
+     them are then 112px clear of the logo at 900 wide. From 1024 one line is 112px clear,
      and wider still as the window grows. (Charlie, 23 December 2026: "Yes, two lines". He
      ruled it when the plane stood beside the words and one line came within 22px of the
      logo.) */
