@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Brushtail Media | Web Development Services, Australia</title>
-    <meta name="description" content="New Site Coming Soon!">
+    <meta name="description" content="Brushtail Media: web design and web development services, Australia.">
     <meta name="author" content="BrushtailMedia">
     <meta name="keywords" content="Web Design, Web Development, Coding, Front-End Web Development">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,35 +49,71 @@
               <path id="possum-glints" fill="#ffffff" d="M 928.17 455.85 c -1.8 0.65 -2.48 1.88 -1.5 2.67 0.57 0.47 3.17 0.42 4.67 -0.12 1.4 -0.47 2.7 -0.38 4.15 0.35 3.17 1.57 4.47 0.23 1.95 -2 l -1.3 -1.12 -3.5 -0.07 c -2.55 -0.03 -3.8 0.05 -4.47 0.3 z M 1074.4 466.02 c -0.35 0.28 -0.65 0.7 -0.65 0.95 0 0.6 1.5 1.25 3.33 1.45 1.38 0.15 1.68 0.28 2.7 1.25 0.75 0.7 1.38 1.07 1.82 1.07 0.57 -0 0.65 -0.1 0.65 -0.88 0 -0.68 -0.15 -0.95 -0.68 -1.3 -0.4 -0.23 -0.95 -0.68 -1.27 -0.97 -0.57 -0.55 -4.15 -2.1 -4.85 -2.1 -0.2 -0 -0.68 0.23 -1.05 0.53 z"/>
             </g>
           </svg>
-          <!-- The contact form. "Send" posts it to Formspree, which emails the message on; the
-               page has no script of its own for that, so the visitor lands on Formspree's own
-               page afterwards. Formspree reads each field by its name. Each label with its
-               field is a row, and js/logo.js brings the rows in one after another. -->
+          <!-- The contact form. "Send" posts it to Formspree, which emails the message on.
+               Formspree reads each field by its name.
+               js/contact.js sends it without leaving the page: the form and its outline give
+               way to "Your message was sent." where the form was, and after 15 seconds the blank
+               form is back.
+               With no script the form still sends, and the visitor lands on Formspree's own page.
+               Each label with its field is a row, and js/logo.js brings the rows in one after
+               another. -->
           <form class="contact" action="https://formspree.io/f/xnpvopnk" method="POST">
-            <div class="row">
-              <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            <div class="fields">
+              <div class="row">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="row">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="row">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required></textarea>
+              </div>
+              <!-- While the message goes, Send reads its "data-sending" word. If it does not
+                   go, the line beside Send takes its "data-words". -->
+              <div class="row send">
+                <button type="submit" data-sending="Sending">Send</button>
+                <p class="trouble" role="alert" data-words="Message not sent. Please try again."></p>
+              </div>
             </div>
-            <div class="row">
-              <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            <!-- A trap for robots: a field no person sees or reaches, so only something that
+                 fills in every field it finds gives it a value. Formspree throws away a message
+                 whose "_gotcha" is filled, and js/contact.js does not send one at all. -->
+            <div class="trap" aria-hidden="true">
+              <label for="contact-subject">Subject</label>
+              <input id="contact-subject" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <div class="row">
-              <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="4" required></textarea>
-            </div>
-            <div class="row">
-              <button type="submit">Send</button>
-            </div>
+            <!-- Empty until a message has gone: js/contact.js then puts the template's words
+                 and paper plane in it, and a screen reader reads them out. The line break in
+                 the words is used only from 900 to 1023 wide (css/style.css says why). -->
+            <p class="sent" role="status"></p>
+            <!-- The words, and under them the paper plane: its fin, its far wing and its near
+                 wing, each a triangle from the nose, in the logo's blue with white between.
+                 The white is a line round each part, which also trims the blue a little, so
+                 the drawing's box (its viewBox) is set to where the blue ends, not to the
+                 triangles' own corners: the plane's size on the page is then the blue's. -->
+            <template>
+              <span class="pair">
+                <span>Your message <br>was sent.</span>
+                <svg class="plane" xmlns="http://www.w3.org/2000/svg" viewBox="8.8 9.7 234.1 157.2" aria-hidden="true" focusable="false" fill="#00adef" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
+                  <polygon points="246,6 80,104 98,170"/>
+                  <polygon points="246,6 4,74 80,104"/>
+                  <polygon points="246,6 100,96 190,150"/>
+                </svg>
+              </span>
+            </template>
           </form>
         </div>
       </div>
       <footer>
-        <p> <a href="https://www.brushtailmedia.com.au"><strong>Brushtail Media | New Website Coming Soon</strong></a></p>
-        <p>Copyright &#169 2026 Copyright Holder All Rights Reserved.</p>
+        <p> <a href="https://brushtailmedia.com.au/"><strong>Brushtail Media | Get in touch</strong></a></p>
+        <p>Copyright &#169 2026 Brushtail Media Pty Ltd All Rights Reserved.</p>
       </footer>
     </div>
     <script src="js/gsap.min.js"></script>
     <script src="js/logo.js"></script>
+    <script src="js/contact.js"></script>
   </body>
 </html>

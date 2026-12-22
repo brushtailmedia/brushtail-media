@@ -51,12 +51,17 @@ body {
     /* The logo is drawn in the page (index.html) so that js/logo.js can move its parts. Its
        box here is the box the small picture had, logo_sml.jpg, 289 by 253. The 4px under it
        is the gap a picture in a line of text has under it, which the old pictures had.
-       Its parts start outside that box, so the box must not cut them off. */
+       Its parts start outside that box, so the box must not cut them off.
+       The box may reach over the 24px the arrangement keeps clear at each side, but is never
+       wider than the screen: on a screen under 289px wide (a folding phone's outer screen is
+       280) the logo is the screen's width, where its full box made the page scroll sideways.
+       From 289px up this changes nothing. */
     .wrapper .container .logo {
       position: relative;
       z-index: 1;
       flex: none;
       width: 289px;
+      max-width: calc(100% + 48px);
       height: auto;
       margin: 0 0 4px;
       overflow: visible;
@@ -87,7 +92,9 @@ body {
       margin: 5px 0 0;
       padding: 24px;
       border: 1px solid #393536;
-      color: #231f20; }
+      color: #231f20;
+      position: relative;
+      transition: border-color 0.4s 0.3s; }
       .wrapper .container .contact label {
         display: block;
         margin: 0 0 8px;
@@ -148,6 +155,105 @@ body {
         transition: background-color 0.5s; }
       .wrapper .container .contact button:hover, .wrapper .container .contact button:focus-visible {
         background: #231f20; }
+      /* While a message is going Send cannot be pressed again, and is the grey of "MEDIA". */
+      .wrapper .container .contact button:disabled, .wrapper .container .contact button:disabled:hover {
+        background: #393536;
+        cursor: default; }
+      /* Send's row: the button, and beside it the line that says a message did not go. The
+         line is empty, and takes no room, until then. Beside the button it adds no height,
+         so the form's box does not grow. On a phone the line takes two lines, and they are
+         made even in length so that it breaks between its two sentences, not after "Please".
+         A browser that does not know "text-wrap: balance" breaks it where the words run out,
+         as before. */
+      .wrapper .container .contact .send {
+        display: flex;
+        align-items: center;
+        gap: 16px; }
+        .wrapper .container .contact .send button {
+          flex: none; }
+      .wrapper .container .contact .trouble {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        text-wrap: balance; }
+      /* The trap for robots (index.html says what it is for): far off the page and one
+         pixel big, so no person sees it, and still a field to whatever reads the page's code. */
+      .wrapper .container .contact .trap {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden; }
+      /* AFTER A MESSAGE HAS GONE (js/contact.js marks the form data-state="sent") the fields
+         and the box's outline give way to "Your message was sent." and a paper plane, in the
+         middle, both ways, of the room the form took. The outline goes too so that the words
+         are not sitting in a big empty box. The fields keep their room unseen, so nothing on
+         the page moves. The fields and the outline fade out over 0.3s and then the words
+         fade in over 0.4s; coming back it is the other way round. A visitor who has asked
+         their device for less motion gets the change with no fade (the last rule in this
+         file). */
+      .wrapper .container .contact[data-state="sent"] {
+        border-color: transparent;
+        transition: border-color 0.3s; }
+      .wrapper .container .contact .fields {
+        transition: opacity 0.4s 0.3s, visibility 0s 0.3s; }
+      .wrapper .container .contact[data-state="sent"] .fields {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0s 0.3s; }
+      /* THE SIZE OF THE SENT WORDS comes from the logo, by the golden ratio, 1.618 to 1: the
+         letters of "MEDIA" in the logo are 1.618 times as tall as these words' capital
+         letters. At this size of logo "MEDIA" is 26.1px tall, so the capitals are 16.1px,
+         and in Roboto bold, whose capitals are 0.711 of the type's size, that is a type size
+         of 22.7px. From 750 wide the logo is bigger and the words with it (the rule there).
+         The words stay on one line, but for the widths where the logo stands close beside
+         them (the rule for 900 to 1023 wide, further down). The words and the plane under
+         them are one pair, and the pair stands in the middle of the room the form took. */
+      .wrapper .container .contact .sent {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        font-size: 22.7px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+        transition: opacity 0.3s; }
+      /* The line break inside the sent words, used only from 900 to 1023 wide. */
+      .wrapper .container .contact .sent br {
+        display: none; }
+      .wrapper .container .contact[data-state="sent"] .sent {
+        opacity: 1;
+        transition: opacity 0.4s 0.3s; }
+      /* THE PLANE stands just under the sent words, clear of them, and is as wide as the
+         possum in the logo (Charlie, 23 December 2026: "make the plane the same size as the
+         possum is in the logo"; and, on seeing it drawn behind the words, "keep the plane
+         off the text", "looks good at that size just below the words"). The possum is
+         248.8px wide in the bigger logo, which is 7.296 of the words' size there. On a
+         phone the logo and the words are both two thirds of that, so the one figure makes
+         the plane the possum's width at both sizes.
+         It is placed as the possum is, the other way up. The possum sits over the left end
+         of "BRUSH" and starts 4.9px outside it; the plane hangs under the right end of the
+         words and ends 4.9px outside it (0.144 of the words' size). Its nose is under the
+         foot of the letters by the gap the logo keeps between "TAIL" and "MEDIA": 7.9px
+         beside the bigger logo (0.231 of the words' size). The words' line reaches 0.309 of
+         their size under the foot of the letters, so the plane is drawn up into that. */
+      .wrapper .container .contact .pair {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end; }
+      .wrapper .container .contact .plane {
+        flex: none;
+        width: 7.296em;
+        height: 4.899em;
+        margin: -0.078em -0.144em 0 0; }
   .wrapper footer {
     flex: none;
     height: 60px;
@@ -175,6 +281,10 @@ body {
     width: 433.6px; }
   .wrapper .container .contact {
     padding: 32px; }
+  /* The sent words, by the same ratio to the bigger logo: "MEDIA" is 39.2px tall here, the
+     words' capitals 24.2px, the type size 34.1px. */
+  .wrapper .container .contact .sent {
+    font-size: 34.1px; }
   .wrapper footer p, .wrapper footer a {
     font-size: 12px; } }
 
@@ -208,3 +318,18 @@ body {
     align-self: center;
     justify-self: stretch;
     margin: 0; } }
+
+@media (min-width: 900px) and (max-width: 1023.98px) {
+  /* The logo and the form are side by side here, and the halves are narrow. On one line the
+     sent words would start about 54px from the "L" of "TAIL" at 900 wide. So they take two
+     lines, "Your message" over "was sent.", at the same size: the words and the plane under
+     them are then 115px clear of the logo at 900 wide. From 1024 one line is 117px clear,
+     and wider still as the window grows. (Charlie, 23 December 2026: "Yes, two lines". He
+     ruled it when the plane stood beside the words and one line came within 22px of the
+     logo.) */
+  .wrapper .container .contact .sent br {
+    display: inline; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper .container .contact, .wrapper .container .contact[data-state="sent"], .wrapper .container .contact .fields, .wrapper .container .contact[data-state="sent"] .fields, .wrapper .container .contact .sent, .wrapper .container .contact[data-state="sent"] .sent {
+    transition: none; } }
